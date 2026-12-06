@@ -44,6 +44,10 @@ def gate_failures(line):
         )
     if line.count(".") != 1 or not line.endswith("."):
         faults.append("entry must be exactly one sentence")
+    if "!" in line or "?" in line:
+        faults.append("entry must be exactly one sentence, not two")
+    if any(ord(ch) < 32 for ch in line):
+        faults.append("entry must not contain control characters")
     if "vibe" not in line.lower():
         faults.append("entry must name the vibe")
     for bit in REQUIRED_BITS:
